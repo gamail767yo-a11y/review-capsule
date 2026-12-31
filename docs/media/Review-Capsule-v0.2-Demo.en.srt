@@ -1,0 +1,19 @@
+1
+00:00:00,120 --> 00:00:06,517
+A dropped connection should not erase proof of what already arrived. Review Capsule keeps that proof.
+
+2
+00:00:06,787 --> 00:00:15,058
+Run the local demo from the repository root. It generates three original fixture artifacts. No packages or account are needed.
+
+3
+00:00:15,328 --> 00:00:23,017
+The first receiver keeps three verified chunks. A torn frame is rejected. A distinct receiver rechecks the saved prefix.
+
+4
+00:00:23,287 --> 00:00:30,642
+Only missing payload resumes. All twenty one chunks and final file hashes are verified against the selected original bytes.
+
+5
+00:00:30,912 --> 00:00:39,517
+Open the offline preview. All one hundred nineteen regression tests passed. This is a localhost prototype, not remote file sharing.

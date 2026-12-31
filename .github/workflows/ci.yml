@@ -1,0 +1,40 @@
+name: Local fixture verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run regression suite
+        run: python -B -m unittest discover -s tests -v
+      - name: Exercise real local CLI
+        run: python -B -m capsule.loopback demo --output fixture-demo-ci
+      - name: Check exact verified example counts
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          p = Path("fixture-demo-ci/import/report.json")
+          d = json.loads(p.read_text())
+          assert d["actual_loopback_tcp"] is True
+          assert d["distinct_receiver_processes"] is True
+          assert d["torn_frame_rejected"] is True
+          assert d["verified_chunks"] == d["expected_chunks"] == 21
+          assert d["final_verified_bytes"] == 153759
+          assert d["retained_verified_bytes"] + d["resumed_payload_bytes"] == 153759
+          assert all(d[k] is False for k in ("remote_transfer", "device_authenticated", "source_authenticated", "authorized", "shared", "live_ready"))
+          PYTHON

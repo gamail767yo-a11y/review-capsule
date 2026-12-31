@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'; img-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Review Capsule — Selected outputs</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#review">Skip to selected outputs</a>
+<header class="mast">
+  <div class="brand">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 36 36"><path d="M6 7h17l7 7v15H6z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M23 7v8h7M11 19h14M11 24h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <div><strong>Review Capsule</strong><small>Selected outputs only</small></div>
+  </div>
+  <span class="mode"><span aria-hidden="true" class="dot"></span> Offline fixture</span>
+</header>
+<main id="review">
+  <div class="titleband">
+    <div><p class="kicker">Output review</p><h1>Review the result.</h1><p class="lede">A portable view of explicitly selected artifacts and their recorded integrity.</p></div>
+    <div class="capsule-meta"><span class="meta-label">Capsule alias</span><strong id="capsule-alias">Unknown</strong><label id="capsule-select-label" for="capsule-select" hidden>Choose capsule</label><select id="capsule-select" hidden aria-label="Select capsule alias"></select><span id="source-alias" class="source-label">Source unknown</span></div>
+  </div>
+  <section class="connection" id="connection" aria-label="Recorded connection state">
+    <div class="connection-icon" aria-hidden="true">!</div>
+    <div><h2 id="connection-title">Connection state unknown</h2><p id="connection-detail">No current source reachability or transfer is established.</p></div>
+    <div class="last-snapshot"><span>Last complete verification</span><strong id="last-snapshot">Unknown</strong><small id="snapshot-age">No live freshness assertion</small></div>
+  </section>
+  <section class="integrity" aria-labelledby="integrity-title">
+    <div><p class="kicker" id="integrity-title">Transfer ledger</p><h2 id="verified-count">Verification unknown</h2><p class="micro" id="verified-caption"></p></div>
+    <div class="meter-area"><div class="meter-head"><span id="verified-bytes"></span><span id="expected-bytes"></span></div><div class="meter" aria-hidden="true"><span id="meter-fill"></span><span id="meter-partial"></span></div><div id="meter-legend" class="meter-legend"></div></div>
+  </section>
+  <section class="review-board" aria-label="Selected artifact review">
+    <section class="artifact-index" aria-labelledby="outputs-title">
+      <header class="index-head"><h2 id="outputs-title">Selected outputs</h2><span id="output-count" role="status"></span></header>
+      <div class="filters" role="group" aria-label="Filter selected outputs">
+        <button type="button" data-filter="all" class="filter" aria-pressed="true" aria-controls="output-list">All</button>
+        <button type="button" data-filter="verified" class="filter" aria-pressed="false" aria-controls="output-list">Verified</button>
+        <button type="button" data-filter="incomplete" class="filter" aria-pressed="false" aria-controls="output-list">Incomplete</button>
+        <button type="button" data-filter="unsupported" class="filter" aria-pressed="false" aria-controls="output-list">PDF / Office</button>
+      </div>
+      <p class="pinned" id="filter-note" role="status"></p>
+      <div id="output-list"></div>
+      <div class="index-foot">Only the explicitly selected artifact set appears here.</div>
+    </section>
+    <section class="viewer" id="viewer" tabindex="-1" aria-label="Selected artifact detail"></section>
+  </section>
+  <section class="limitations"><h2>Review boundary</h2><p>Integrity verification is not a safety scan, an origin guarantee or proof of successful agent work. This standalone fixture cannot reconnect, transfer files, open external apps, execute commands or approve an action.</p></section>
+  <footer><span>Review Capsule · offline artifact manifest</span><span>Opaque aliases · no external requests · no remote control</span></footer>
+</main>
+<noscript>This local fixture uses JavaScript to inspect its manifest. It cannot connect to or control the source.</noscript>
+<script id="capsule-model" type="application/json">{{MODEL}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
