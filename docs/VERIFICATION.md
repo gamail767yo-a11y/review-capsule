@@ -57,3 +57,24 @@ storage, arbitrary document rendering or production security. PNG is verified
 selected bytes and structural metadata only. No operating-system credential
 access, external service or account is required. CI has been prepared to run
 these local checks; hosted CI outcome is not claimed before it runs.
+
+## v0.3 candidate — explicit local file receipts
+
+Actual Linux / Python 3.12 regression: 144 tests passed (119 unchanged
+baseline tests and 25 independent new local-review tests). The original
+`CODE-v0.2.SHA256SUMS` and `EXAMPLES-v0.2.SHA256SUMS` still verify.
+
+Replayed the README example on two original regular files (51 bytes total).
+The initial snapshot was emitted with exit 0. The revised 28-byte report
+changed while retaining its size; the second 23-byte file was identical. The
+pinned recheck exited 1 with one CHANGED and one UNCHANGED slot. Tests also
+reject wrong pins, malformed receipt schemas and huge numeric tokens, symlink leaves and directories,
+multi-link files, nonregular files, duplicate selections, oversize and unstable
+files, invalid paths and existing output. The report uses no active elements,
+external references, or raw source names or bytes (static HTML test).
+
+Actual browser visual QA was attempted but the installed Chromium launcher
+lacked its executable; no new browser screenshot or responsive-render
+verification is claimed here. The original verified v0.2 screenshot remains
+included unchanged. Independent code review and hosted CI for the new
+candidate remain pending.
