@@ -13,3 +13,7 @@ fixture-export*/
 fixture-import*/
 private-fixture-status.json
 *.checkpoint
+
+# Local review receipts may fingerprint private source artifacts.
+review-baseline*/
+review-comparison*/

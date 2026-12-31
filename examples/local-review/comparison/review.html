@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review Capsule · Local review</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--card:#1b2731;--ink:#f1f5f8;--soft:#aabdc8;--line:#364854}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,36px)}p{margin:0 0 1rem}
+small,.muted{color:var(--soft)}h1{font-size:clamp(26px,5vw,44px);line-height:1.15;margin:.3rem 0 1rem}
+h2{font-size:20px}.eyebrow{letter-spacing:.1em;text-transform:uppercase;color:#7ddbcf;font-size:12px;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.value{display:block;font-weight:750;font-size:clamp(19px,4vw,27px);overflow-wrap:anywhere}
+.table-scroll{overflow:auto;max-width:100%;margin:12px 0}.table-scroll:focus-visible{outline:3px solid #7ddbcf;outline-offset:3px}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--soft);font-size:13px}code{font-family:ui-monospace,monospace;font-size:11px;overflow-wrap:anywhere;word-break:break-all}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:3px 8px;font-size:12px;font-weight:750;white-space:nowrap}
+.changed{color:#ffc081}.unchanged{color:#8ce4b5}.recorded{color:#91d7f0}
+footer{margin-top:20px;color:var(--soft);font-size:13px}
+</style></head>
+<body><main><p class="eyebrow">Review Capsule / local integrity</p><h1>CHANGED</h1>
+<p>Byte comparison of manually selected local artifacts. Slots correspond to the caller’s selection order.</p>
+<div class="metrics">
+<div class="card"><small>Mode</small><span class="value">recheck</span></div>
+<div class="card"><small>Selected files</small><span class="value">2</span></div>
+<div class="card"><small>Selected bytes</small><span class="value">51</span></div>
+<div class="card"><small>Changed slots</small><span class="value">1</span></div></div>
+<section class="panel"><h2>Artifact evidence</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Artifact comparison table">
+<table><thead><tr><th scope="col">Slot</th><th scope="col">Status</th><th scope="col">Baseline</th><th scope="col">Current</th></tr></thead>
+<tbody><tr><th scope="row">#01</th><td><span class="pill changed">CHANGED</span></td><td>28 B<br><code>b50c91425ce1e0bd5d4dcb0a4a10aa6ae2f90927a51a12c9edf846e726e607e1</code></td><td>28 B<br><code>3e2380e6d760989efd1453ff5f3cdac61f44bc67baf1675367c7ed99d3e7b61e</code></td></tr>
+<tr><th scope="row">#02</th><td><span class="pill unchanged">UNCHANGED</span></td><td>23 B<br><code>015874ae4785507640b8bbce1124eb7a6a13f6dfb66bc8b4c8bca4a02de4ecee</code></td><td>23 B<br><code>015874ae4785507640b8bbce1124eb7a6a13f6dfb66bc8b4c8bca4a02de4ecee</code></td></tr></tbody></table></div>
+<p class="muted">Baseline receipt pin: <code>f99a96e45344d021ea25a7c65ea204bb635905a04f7944110e4bad20d3c062c0</code></p>
+<p class="muted">Current receipt pin: <code>32418d3858432a3e90d65ff9c3e9fd85f23d1bad6a949180151769471c49fce5</code></p></section>
+<footer>No source names, paths, or file contents are included. Digests may fingerprint known data, so keep reports private. A matching digest does not establish file safety, sender identity, authorization, remote delivery or future freshness.</footer></main></body></html>
