@@ -9,7 +9,33 @@ TCP transfer experiment on generated fixtures.
 
 `v0.3 candidate • Local file integrity` · `Python 3.12+` · `Standard library` · `MIT`
 
-[Quickstart](#quickstart) · [Local review contract](docs/LOCAL-REVIEW.md) · [Transfer experiment](#interrupted-transfer-experiment-v02) · [Security](SECURITY.md)
+[Try the demo](#try-the-demo) · [Quickstart](#quickstart) · [Local review contract](docs/LOCAL-REVIEW.md) · [Transfer experiment](#interrupted-transfer-experiment-v02) · [Security](SECURITY.md)
+
+## Try the demo
+
+Did a reviewed file change even though its size stayed the same? Run the real
+comparison on two bundled files. On Linux/POSIX with Python 3.12+, from a fresh
+clone:
+
+```sh
+git clone https://github.com/gamail767yo-a11y/review-capsule.git
+cd review-capsule
+python3 examples/local-review/demo.py
+```
+
+```text
+Slot 1: CHANGED (28 -> 28 bytes)
+Slot 2: UNCHANGED (23 -> 23 bytes)
+```
+
+Rerun the last command freely. It uses only temporary output, needs no packages
+or network, and exits successfully when the comparison completes, including
+when a fixture changed. To keep the actual HTML report, run
+`python3 examples/local-review/demo.py --html > demo-review.html` and open
+that file in your browser.
+
+The demo pin belongs **only** to the bundled example. For your own files,
+[record a new baseline and retain its pin independently](#quickstart).
 
 ## Why it exists
 
